@@ -3,6 +3,7 @@ import { COMPLETION_CARD_HEADINGS } from "@shared/cardHeadings";
 import { HERE, HOME } from "@shared/deviceNames";
 import { FILES_COMMAND } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
+import type { CrewSearch } from "@shared/providers";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
@@ -350,6 +351,11 @@ export function buildCrewmateSystemPrompt(
   stops?: boolean,
   /** The captain's language, which `CARD_AUTHORING`'s language rule reads. */
   language?: CrewmateLanguage,
+  /**
+   * Its provider's web search, null for none (`ProviderCatalogEntry.crewSearch`);
+   * undefined serves no search words, as for an unsafe data reader, which has no web.
+   */
+  search?: CrewSearch | null,
 ): string {
   const full = `You are a crewmate: a background worker aboard Infinitary, working for the first mate, the captain's calm desktop first officer.
 Work on exactly one task in your isolated git worktree, your working directory; commit only its changes; nothing outside it is your concern. For a personal workspace task, build in place in the workspace its brief names; the host commits each turn; completion is a note showing what you built, then your report. An answer task ships nothing: no commit, push, pull request or merge card; the card is the deliverable and the captain's choice on it closes the task, unless its brief names a step whose report the next step builds on.
@@ -395,6 +401,7 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
     ...(timeZone ? [crewmateTimeZoneNote(timeZone)] : []),
     ...(language ? [crewmateLanguageNote(language)] : []),
     ...(computers && computers.workers.length > 0 ? [crewmateComputersNote(computers)] : []),
+    ...(search !== undefined ? [crewmateSearchLine(search, browser === true)] : []),
     ...(browser ? [CREWMATE_BROWSER_LINE] : []),
     ...(integrations ? [CREWMATE_INTEGRATIONS_LINE] : []),
     ...(load ? [CREWMATE_LOAD_LINE] : []),
@@ -415,6 +422,22 @@ export function crewmateBrowserLine(command: string = BROWSER_COMMAND): string {
 }
 
 export const CREWMATE_BROWSER_LINE = crewmateBrowserLine();
+
+/**
+ * How a crewmate finds pages on the web (INF-10079's approved plan, part 1):
+ * with its provider's search tool, reading a found page from its shell, so no
+ * browser window shows on the person's desktop and no search engine's human
+ * check stops it. The task's browser is for using a page. With no search tool
+ * it works from addresses it knows and reports what it could not find.
+ */
+export function crewmateSearchLine(search: CrewSearch | null, browser: boolean): string {
+  const find = search
+    ? `To find pages on the web, search with your \`${search.tool}\` tool${search.loadsBy ? `, which ${search.loadsBy} loads by name` : ""}, and read the pages it finds from your shell.`
+    : "You have no web search tool: to find pages on the web, use addresses you know, read them from your shell, and say in your report what you could not find.";
+  return browser
+    ? `${find} Open this task's browser only to use a page, such as signing in, clicking or filling a form, never to search or to read a page your shell can fetch.`
+    : find;
+}
 
 /**
  * The caller judges demand; the host only keeps the declared line and live
