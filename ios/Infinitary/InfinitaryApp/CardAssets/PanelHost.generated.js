@@ -45716,6 +45716,213 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Let ${device} take work again?`;
   }
+  function devicesAddControlOnlyResult(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى نائب القبطان على ${computer}. ويمكن لذلك الحاسوب التحكم فيه من Infinitary المفتوح هناك، ولا يأخذ أي عمل.`;
+      case "de":
+        return `Dein erster Offizier bleibt auf ${computer}. Der andere Computer kann ihn über das dort geöffnete Infinitary steuern und übernimmt keine Arbeit.`;
+      case "es":
+        return `Tu primer oficial se queda en ${computer}. Esa computadora puede controlarlo desde Infinitary abierto allí y no acepta trabajo.`;
+      case "fr":
+        return `Votre second reste sur ${computer}. L’autre ordinateur peut le contrôler depuis Infinitary ouvert là-bas et ne prend aucun travail.`;
+      case "ja":
+        return `一等航海士は${computer}に残ります。そのコンピューターは、そこで開いた Infinitary から一等航海士を操作でき、作業は引き受けません。`;
+      case "ko":
+        return `일등항해사는 ${computer}에 남아요. 그 컴퓨터는 그곳에서 연 Infinitary에서 일등항해사를 조작할 수 있고, 작업은 맡지 않아요.`;
+      case "pt-BR":
+        return `Seu imediato fica em ${computer}. Aquele computador pode controlá-lo pelo Infinitary aberto lá e não aceita trabalho.`;
+      case "vi":
+        return `Thuyền phó của bạn vẫn ở trên ${computer}. Máy tính kia có thể điều khiển thuyền phó từ Infinitary mở ở đó và không nhận công việc.`;
+      case "zh-Hans":
+        return `你的大副留在${computer}上。那台电脑可以在那里打开的 Infinitary 中控制它，不接工作。`;
+      case "zh-Hant":
+        return `你的大副留在${computer}上。那台電腦可以在那裡開啟的 Infinitary 中控制它，不接工作。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ çáñ çöñţŕöļ îţ ƒŕöɱ Îñƒîñîţáŕý öþéñéð ţĥéŕé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate stays on ‬${computer}‮. That computer can control it from Infinitary opened there and takes no work.‬`;
+    }
+    return `Your first mate stays on ${computer}. That computer can control it from Infinitary opened there and takes no work.`;
+  }
+  function devicesAddControlOnlyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة حاسوب يتحكم في نائب القبطان فقط`;
+      case "de":
+        return `Einen Computer hinzufügen, der nur deinen ersten Offizier steuert`;
+      case "es":
+        return `Agregar una computadora que solo controle a tu primer oficial`;
+      case "fr":
+        return `Ajouter un ordinateur qui contrôle seulement votre second`;
+      case "ja":
+        return `一等航海士の操作だけを行うコンピューターを追加`;
+      case "ko":
+        return `일등항해사 조작만 하는 컴퓨터 추가`;
+      case "pt-BR":
+        return `Adicionar um computador que só controla seu imediato`;
+      case "vi":
+        return `Thêm máy tính chỉ để điều khiển thuyền phó của bạn`;
+      case "zh-Hans":
+        return `添加只控制你的大副的电脑`;
+      case "zh-Hant":
+        return `加入只控制你的大副的電腦`;
+      case "en-XA":
+        return `[Åðð á çöɱþûţéŕ ţĥáţ öñļý çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a computer that only controls your first mate‬`;
+    }
+    return `Add a computer that only controls your first mate`;
+  }
+  function devicesAddControlOnlyTitleNamed(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ${device} للتحكم في نائب القبطان فقط`;
+      case "de":
+        return `Deinen ${device} nur zum Steuern deines ersten Offiziers hinzufügen`;
+      case "es":
+        return `Agregar tu ${device} solo para controlar a tu primer oficial`;
+      case "fr":
+        return `Ajouter votre ${device} pour seulement contrôler votre second`;
+      case "ja":
+        return `${device} を一等航海士の操作専用として追加`;
+      case "ko":
+        return `일등항해사 조작 전용으로 ${device} 추가`;
+      case "pt-BR":
+        return `Adicionar seu ${device} só para controlar seu imediato`;
+      case "vi":
+        return `Thêm ${device} của bạn chỉ để điều khiển thuyền phó`;
+      case "zh-Hans":
+        return `添加你的 ${device}，只用来控制你的大副`;
+      case "zh-Hant":
+        return `加入你的 ${device}，只用來控制你的大副`;
+      case "en-XA":
+        return `[Åðð ýöûŕ ${device} ţö öñļý çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add your ‬${device}‮ to only control your first mate‬`;
+    }
+    return `Add your ${device} to only control your first mate`;
+  }
+  function devicesAddOnlyOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الاستمارة هنا مع تشغيل ذلك المفتاح وحده، ثم أضِفه بعنوانه أو برابط أو بأمر.`;
+      case "de":
+        return `Öffne hier das Formular, in dem nur dieser Schalter an ist, dann füg ihn über seine Adresse, einen Link oder einen Befehl hinzu.`;
+      case "es":
+        return `Abre aquí el formulario con solo ese interruptor activado y luego agrégala por su dirección, un enlace o un comando.`;
+      case "fr":
+        return `Ouvrez le formulaire ici avec seulement cet interrupteur activé, puis ajoutez-le par son adresse, un lien ou une commande.`;
+      case "ja":
+        return `そのスイッチだけをオンにしたフォームをここで開き、アドレス、リンク、コマンドのいずれかで追加してください。`;
+      case "ko":
+        return `그 스위치만 켠 상태로 여기에서 양식을 열고, 주소나 링크, 명령으로 추가하세요.`;
+      case "pt-BR":
+        return `Abra o formulário aqui com só esse botão ligado e depois adicione-o pelo endereço, por um link ou por um comando.`;
+      case "vi":
+        return `Mở biểu mẫu tại đây với chỉ công tắc đó được bật, sau đó thêm máy bằng địa chỉ, liên kết hoặc lệnh.`;
+      case "zh-Hans":
+        return `在这里打开只开启该开关的表单，然后通过它的地址、链接或命令添加它。`;
+      case "zh-Hant":
+        return `在這裡打開只開啟該開關的表單，然後透過它的位址、連結或指令加入它。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ƒöŕɱ ĥéŕé ŵîţĥ öñļý ţĥáţ šŵîţçĥ öñ, ţĥéñ áðð îţ ƀý îţš áððŕéšš, á ļîñķ öŕ á çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the form here with only that switch on, then add it by its address, a link or a command.‬`;
+    }
+    return `Open the form here with only that switch on, then add it by its address, a link or a command.`;
+  }
+  function devicesAddWorkOnlyResult(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى نائب القبطان على ${computer}. ولا يشغّل ذلك الحاسوب إلا المشاريع التي تعطيها له، ولا يمكنه التحكم في نائب القبطان.`;
+      case "de":
+        return `Dein erster Offizier bleibt auf ${computer}. Der andere Computer führt nur die Projekte aus, die du ihm gibst, und kann deinen ersten Offizier nicht steuern.`;
+      case "es":
+        return `Tu primer oficial se queda en ${computer}. Esa computadora solo ejecuta los proyectos que le des y no puede controlar a tu primer oficial.`;
+      case "fr":
+        return `Votre second reste sur ${computer}. L’autre ordinateur n’exécute que les projets que vous lui confiez et ne peut pas contrôler votre second.`;
+      case "ja":
+        return `一等航海士は${computer}に残ります。そのコンピューターは渡したプロジェクトだけを実行し、一等航海士は操作できません。`;
+      case "ko":
+        return `일등항해사는 ${computer}에 남아요. 그 컴퓨터는 맡긴 프로젝트만 실행하고, 일등항해사를 조작할 수 없어요.`;
+      case "pt-BR":
+        return `Seu imediato fica em ${computer}. Aquele computador executa só os projetos que você der a ele e não pode controlar seu imediato.`;
+      case "vi":
+        return `Thuyền phó của bạn vẫn ở trên ${computer}. Máy tính kia chỉ chạy các dự án bạn giao cho nó và không thể điều khiển thuyền phó của bạn.`;
+      case "zh-Hans":
+        return `你的大副留在${computer}上。那台电脑只运行你交给它的项目，无法控制你的大副。`;
+      case "zh-Hant":
+        return `你的大副留在${computer}上。那台電腦只執行你交給它的專案，無法控制你的大副。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ ŕûñš öñļý ţĥé þŕöĵéçţš ýöû ĝîṽé îţ áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate stays on ‬${computer}‮. That computer runs only the projects you give it and cannot control your first mate.‬`;
+    }
+    return `Your first mate stays on ${computer}. That computer runs only the projects you give it and cannot control your first mate.`;
+  }
+  function devicesAddWorkOnlyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة حاسوب يأخذ العمل فقط`;
+      case "de":
+        return `Einen Computer hinzufügen, der nur Arbeit übernimmt`;
+      case "es":
+        return `Agregar una computadora que solo acepte trabajo`;
+      case "fr":
+        return `Ajouter un ordinateur qui prend seulement du travail`;
+      case "ja":
+        return `作業を引き受けるだけのコンピューターを追加`;
+      case "ko":
+        return `작업만 맡는 컴퓨터 추가`;
+      case "pt-BR":
+        return `Adicionar um computador que só aceita trabalho`;
+      case "vi":
+        return `Thêm máy tính chỉ để nhận công việc`;
+      case "zh-Hans":
+        return `添加只接工作的电脑`;
+      case "zh-Hant":
+        return `加入只接工作的電腦`;
+      case "en-XA":
+        return `[Åðð á çöɱþûţéŕ ţĥáţ öñļý ţáķéš ŵöŕķ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a computer that only takes work‬`;
+    }
+    return `Add a computer that only takes work`;
+  }
+  function devicesAddWorkOnlyTitleNamed(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ${device} ليأخذ العمل فقط`;
+      case "de":
+        return `Deinen ${device} nur zum Übernehmen von Arbeit hinzufügen`;
+      case "es":
+        return `Agregar tu ${device} solo para aceptar trabajo`;
+      case "fr":
+        return `Ajouter votre ${device} pour seulement prendre du travail`;
+      case "ja":
+        return `${device} を作業の引き受け専用として追加`;
+      case "ko":
+        return `작업 전용으로 ${device} 추가`;
+      case "pt-BR":
+        return `Adicionar seu ${device} só para aceitar trabalho`;
+      case "vi":
+        return `Thêm ${device} của bạn chỉ để nhận công việc`;
+      case "zh-Hans":
+        return `添加你的 ${device}，只用来接工作`;
+      case "zh-Hant":
+        return `加入你的 ${device}，只用來接工作`;
+      case "en-XA":
+        return `[Åðð ýöûŕ ${device} ţö öñļý ţáķé ŵöŕķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add your ‬${device}‮ to only take work‬`;
+    }
+    return `Add your ${device} to only take work`;
+  }
   function devicesAddressCardAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -49727,6 +49934,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A first mate started outside this window runs here. Stop it first to join another computer from this window.`;
   }
+  function devicesJoinTakeWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخذ العمل له`;
+      case "de":
+        return `Arbeit für ihn übernehmen`;
+      case "es":
+        return `Aceptar trabajo para él`;
+      case "fr":
+        return `Prendre du travail pour lui`;
+      case "ja":
+        return `作業を引き受ける`;
+      case "ko":
+        return `작업 맡기`;
+      case "pt-BR":
+        return `Aceitar trabalho para ele`;
+      case "vi":
+        return `Nhận công việc cho thuyền phó`;
+      case "zh-Hans":
+        return `为它接工作`;
+      case "zh-Hant":
+        return `為它接工作`;
+      case "en-XA":
+        return `[Ţáķé ŵöŕķ ƒöŕ îţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Take work for it‬`;
+    }
+    return `Take work for it`;
+  }
   function devicesJoinTryAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -49755,6 +49991,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Try again‬`;
     }
     return `Try again`;
+  }
+  function devicesJoinWorkOnly(input2) {
+    const address = input2.address;
+    const computer = input2.computer;
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتيح هذا الرابط لـ ${here} أن يأخذ العمل لنائب القبطان على ${computer} على ${address}. ولا يمكنه التحكم فيه.`;
+      case "de":
+        return `Über diesen Link kann ${here} Arbeit für den ersten Offizier auf dem ${computer} unter ${address} übernehmen. Steuern kann er ihn nicht.`;
+      case "es":
+        return `Este enlace permite que ${here} acepte trabajo para el primer oficial de la ${computer} en ${address}. No puede controlarlo.`;
+      case "fr":
+        return `Ce lien permet à ${here} de prendre du travail pour le second de l’${computer} à l’adresse ${address}. Il ne peut pas le contrôler.`;
+      case "ja":
+        return `このリンクで、${here} は ${address} の ${computer} 上の一等航海士の作業を引き受けられます。一等航海士を操作することはできません。`;
+      case "ko":
+        return `이 링크로 ${here}이(가) ${address}의 ${computer}에 있는 일등항해사의 작업을 맡을 수 있어요. 일등항해사를 조작할 수는 없어요.`;
+      case "pt-BR":
+        return `Este link permite que ${here} aceite trabalho para o imediato do ${computer} em ${address}. Ele não pode controlá-lo.`;
+      case "vi":
+        return `Liên kết này cho phép ${here} nhận công việc cho thuyền phó trên ${computer} tại ${address}. Máy này không thể điều khiển thuyền phó đó.`;
+      case "zh-Hans":
+        return `此链接让 ${here} 为位于 ${address} 的 ${computer} 上的大副接工作。它无法控制该大副。`;
+      case "zh-Hant":
+        return `這個連結讓 ${here} 為位於 ${address} 的 ${computer} 上的大副接工作。它無法控制該大副。`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ ļéţš ${here} ţáķé ŵöŕķ ƒöŕ ţĥé ƒîŕšţ ɱáţé öñ ţĥé ${computer} áţ ${address}. Îţ çáññöţ çöñţŕöļ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link lets ‬${here}‮ take work for the first mate on the ‬${computer}‮ at ‬${address}‮. It cannot control it.‬`;
+    }
+    return `This link lets ${here} take work for the first mate on the ${computer} at ${address}. It cannot control it.`;
+  }
+  function devicesJoinWorkOnlySay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يشغّل إلا المشاريع التي تعطيها له، بتسجيلات دخول خاصة به.`;
+      case "de":
+        return `Er führt nur die Projekte aus, die du ihm gibst, mit eigenen Anmeldungen.`;
+      case "es":
+        return `Solo ejecuta los proyectos que le des, con sus propios inicios de sesión.`;
+      case "fr":
+        return `Il n’exécute que les projets que vous lui confiez, avec ses propres connexions.`;
+      case "ja":
+        return `渡したプロジェクトだけを、専用のサインインで実行します。`;
+      case "ko":
+        return `맡긴 프로젝트만 전용 로그인으로 실행해요.`;
+      case "pt-BR":
+        return `Ele executa só os projetos que você der a ele, com logins próprios.`;
+      case "vi":
+        return `Máy chỉ chạy các dự án bạn giao, với các đăng nhập riêng.`;
+      case "zh-Hans":
+        return `它只运行你交给它的项目，使用它自己的登录。`;
+      case "zh-Hant":
+        return `它只執行你交給它的專案，使用它自己的登入。`;
+      case "en-XA":
+        return `[Îţ ŕûñš öñļý ţĥé þŕöĵéçţš ýöû ĝîṽé îţ, ŵîţĥ šîĝñ-îñš öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It runs only the projects you give it, with sign-ins of its own.‬`;
+    }
+    return `It runs only the projects you give it, with sign-ins of its own.`;
   }
   function devicesJoinYourAccount() {
     switch (currentLanguage()) {
@@ -52780,6 +53077,96 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} takes no work. Turn on Can take work for it in Settings → Devices.`;
   }
+  function devicesTerminalControlOnly(input2) {
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنه التحكم في نائب القبطان من Infinitary المفتوح على ${here}، ولا يأخذ أي عمل.`;
+      case "de":
+        return `Er kann deinen ersten Offizier über das auf ${here} geöffnete Infinitary steuern und übernimmt keine Arbeit.`;
+      case "es":
+        return `Puede controlar a tu primer oficial desde Infinitary abierto en ${here} y no acepta trabajo.`;
+      case "fr":
+        return `Il peut contrôler votre second depuis Infinitary ouvert sur ${here}, et ne prend aucun travail.`;
+      case "ja":
+        return `${here} で開いた Infinitary から一等航海士を操作でき、作業は引き受けません。`;
+      case "ko":
+        return `${here}에서 연 Infinitary에서 일등항해사를 조작할 수 있고, 작업은 맡지 않아요.`;
+      case "pt-BR":
+        return `Ele pode controlar seu imediato pelo Infinitary aberto em ${here} e não aceita trabalho.`;
+      case "vi":
+        return `Máy này có thể điều khiển thuyền phó của bạn từ Infinitary mở trên ${here}, và không nhận công việc.`;
+      case "zh-Hans":
+        return `它可以在 ${here} 上打开的 Infinitary 中控制你的大副，不接工作。`;
+      case "zh-Hant":
+        return `它可以在 ${here} 上開啟的 Infinitary 中控制你的大副，不接工作。`;
+      case "en-XA":
+        return `[Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ƒŕöɱ Îñƒîñîţáŕý öþéñéð öñ ${here}, áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It can control your first mate from Infinitary opened on ‬${here}‮, and takes no work.‬`;
+    }
+    return `It can control your first mate from Infinitary opened on ${here}, and takes no work.`;
+  }
+  function devicesTerminalJoinedControlOnly(input2) {
+    const here = input2.here;
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الانضمام. لا يأخذ ${here} أي عمل لـ ${home}.`;
+      case "de":
+        return `Beigetreten. ${here} übernimmt keine Arbeit für ${home}.`;
+      case "es":
+        return `Se unió. ${here} no acepta trabajo para ${home}.`;
+      case "fr":
+        return `Rejoint. ${here} ne prend aucun travail pour ${home}.`;
+      case "ja":
+        return `参加しました。${here} は ${home} の作業を引き受けません。`;
+      case "ko":
+        return `참여했어요. ${here}은(는) ${home}의 작업을 맡지 않아요.`;
+      case "pt-BR":
+        return `Entrou. ${here} não aceita trabalho para ${home}.`;
+      case "vi":
+        return `Đã tham gia. ${here} không nhận công việc cho ${home}.`;
+      case "zh-Hans":
+        return `已加入。${here} 不为 ${home} 接工作。`;
+      case "zh-Hant":
+        return `已加入。${here} 不為 ${home} 接工作。`;
+      case "en-XA":
+        return `[Ĵöîñéð. ${here} ţáķéš ñö ŵöŕķ ƒöŕ ${home}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Joined. ‬${here}‮ takes no work for ‬${home}‮.‬`;
+    }
+    return `Joined. ${here} takes no work for ${home}.`;
+  }
+  function devicesTerminalWorkOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.`;
+      case "de":
+        return `Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.`;
+      case "es":
+        return `Solo acepta trabajo y no puede controlar a tu primer oficial.`;
+      case "fr":
+        return `Il prend seulement du travail et ne peut pas contrôler votre second.`;
+      case "ja":
+        return `作業を引き受けるだけで、一等航海士は操作できません。`;
+      case "ko":
+        return `작업만 맡고 일등항해사는 조작할 수 없어요.`;
+      case "pt-BR":
+        return `Ele só aceita trabalho e não pode controlar seu imediato.`;
+      case "vi":
+        return `Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.`;
+      case "zh-Hans":
+        return `它只接工作，无法控制你的大副。`;
+      case "zh-Hant":
+        return `它只接工作，無法控制你的大副。`;
+      case "en-XA":
+        return `[Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It takes work only and cannot control your first mate.‬`;
+    }
+    return `It takes work only and cannot control your first mate.`;
+  }
   function devicesUpdateApp() {
     switch (currentLanguage()) {
       case "ar":
@@ -55631,6 +56018,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} can control your first mate now.${where}`;
   }
+  function feedComputerJoinedControlOnly(input2) {
+    const name = input2.name;
+    const way = input2.way;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يمكنه التحكم في نائب القبطان ولا يأخذ أي عمل. وتبقى مهام نائب القبطان ومحادثته على هذا الحاسوب.${way}`;
+      case "de":
+        return `${name} ist beigetreten. Er kann deinen ersten Offizier steuern und übernimmt keine Arbeit. Die Aufgaben und die Unterhaltung deines ersten Offiziers bleiben auf diesem Computer.${way}`;
+      case "es":
+        return `${name} se unió. Puede controlar a tu primer oficial y no acepta trabajo. Las tareas y la conversación de tu primer oficial se quedan en esta computadora.${way}`;
+      case "fr":
+        return `${name} a rejoint. Il peut contrôler votre second et ne prend aucun travail. Les tâches et la conversation de votre second restent sur cet ordinateur.${way}`;
+      case "ja":
+        return `${name} が参加しました。一等航海士を操作でき、作業は引き受けません。一等航海士のタスクと会話はこのコンピューターに残ります。${way}`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 일등항해사를 조작할 수 있고 작업은 맡지 않아요. 일등항해사의 작업과 대화는 이 컴퓨터에 그대로 있어요.${way}`;
+      case "pt-BR":
+        return `${name} entrou. Ele pode controlar seu imediato e não aceita trabalho. As tarefas e a conversa do seu imediato ficam neste computador.${way}`;
+      case "vi":
+        return `${name} đã tham gia. Máy này có thể điều khiển thuyền phó của bạn và không nhận công việc. Các tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên máy tính này.${way}`;
+      case "zh-Hans":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任务和对话留在这台电脑上。${way}`;
+      case "zh-Hant":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在這台電腦上。${way}`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ţĥîš çöɱþûţéŕ.${way} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on this computer.‬${way}`;
+    }
+    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on this computer.${way}`;
+  }
+  function feedComputerJoinedWorkOnly(input2) {
+    const name = input2.name;
+    const way = input2.way;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يأخذ العمل فقط ولا يمكنه التحكم في نائب القبطان.${way}`;
+      case "de":
+        return `${name} ist beigetreten. Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.${way}`;
+      case "es":
+        return `${name} se unió. Solo acepta trabajo y no puede controlar a tu primer oficial.${way}`;
+      case "fr":
+        return `${name} a rejoint. Il prend seulement du travail et ne peut pas contrôler votre second.${way}`;
+      case "ja":
+        return `${name} が参加しました。作業を引き受けるだけで、一等航海士は操作できません。${way}`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 작업만 맡고 일등항해사는 조작할 수 없어요.${way}`;
+      case "pt-BR":
+        return `${name} entrou. Ele só aceita trabalho e não pode controlar seu imediato.${way}`;
+      case "vi":
+        return `${name} đã tham gia. Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.${way}`;
+      case "zh-Hans":
+        return `${name} 已加入。它只接工作，无法控制你的大副。${way}`;
+      case "zh-Hant":
+        return `${name} 已加入。它只接工作，無法控制你的大副。${way}`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé.${way} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It takes work only and cannot control your first mate.‬${way}`;
+    }
+    return `${name} joined. It takes work only and cannot control your first mate.${way}`;
+  }
   function feedComputerLeft(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -56472,6 +56921,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Handed to your first mate, which does it with its own tools‬`;
     }
     return `Handed to your first mate, which does it with its own tools`;
+  }
+  function feedJoinedOnLocal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ` وصل إلى هذا الحاسوب على هذه الشبكة.`;
+      case "de":
+        return ` Er hat diesen Computer in diesem Netzwerk erreicht.`;
+      case "es":
+        return ` Llegó a esta computadora por esta red.`;
+      case "fr":
+        return ` Il a joint cet ordinateur sur ce réseau.`;
+      case "ja":
+        return `このネットワーク経由でこのコンピューターに接続しました。`;
+      case "ko":
+        return ` 이 네트워크로 이 컴퓨터에 연결했어요.`;
+      case "pt-BR":
+        return ` Ele chegou a este computador por esta rede.`;
+      case "vi":
+        return ` Máy đã liên lạc với máy tính này qua mạng này.`;
+      case "zh-Hans":
+        return `它通过此网络连接到这台电脑。`;
+      case "zh-Hant":
+        return `它透過這個網路連上這台電腦。`;
+      case "en-XA":
+        return `[ Îţ ŕéáçĥéð ţĥîš çöɱþûţéŕ öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮ It reached this computer on this network.‬`;
+    }
+    return ` It reached this computer on this network.`;
+  }
+  function feedJoinedOnPrivate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return ` وصل إلى هذا الحاسوب على شبكتك الخاصة.`;
+      case "de":
+        return ` Er hat diesen Computer in deinem privaten Netzwerk erreicht.`;
+      case "es":
+        return ` Llegó a esta computadora por tu red privada.`;
+      case "fr":
+        return ` Il a joint cet ordinateur sur votre réseau privé.`;
+      case "ja":
+        return `プライベートネットワーク経由でこのコンピューターに接続しました。`;
+      case "ko":
+        return ` 개인 네트워크로 이 컴퓨터에 연결했어요.`;
+      case "pt-BR":
+        return ` Ele chegou a este computador pela sua rede privada.`;
+      case "vi":
+        return ` Máy đã liên lạc với máy tính này qua mạng riêng của bạn.`;
+      case "zh-Hans":
+        return `它通过你的私有网络连接到这台电脑。`;
+      case "zh-Hant":
+        return `它透過你的私人網路連上這台電腦。`;
+      case "en-XA":
+        return `[ Îţ ŕéáçĥéð ţĥîš çöɱþûţéŕ öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮ It reached this computer on your private network.‬`;
+    }
+    return ` It reached this computer on your private network.`;
   }
   function feedMerged() {
     switch (currentLanguage()) {
@@ -101069,6 +101576,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You’re at that computer, or it is a Windows PC.`;
   }
+  function settingsDevicesAddCanRunLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُضبط مفتاح يمكنه تشغيل نائب القبطان لاحقًا، في صفّه.`;
+      case "de":
+        return `Kann deinen ersten Offizier ausführen stellst du später in seiner Zeile ein.`;
+      case "es":
+        return `El interruptor Puede ejecutar a tu primer oficial se configura después, en su fila.`;
+      case "fr":
+        return `L’interrupteur Peut faire tourner votre second se règle plus tard, sur sa ligne.`;
+      case "ja":
+        return `「一等航海士を実行できる」は、あとでその行で設定します。`;
+      case "ko":
+        return `일등항해사를 실행할 수 있음은 나중에 해당 행에서 설정해요.`;
+      case "pt-BR":
+        return `O botão Pode executar seu imediato é definido depois, na linha dele.`;
+      case "vi":
+        return `Công tắc Có thể chạy thuyền phó của bạn được đặt sau, ở hàng của máy đó.`;
+      case "zh-Hans":
+        return `“可以运行你的大副”稍后在它的那一行设置。`;
+      case "zh-Hant":
+        return `「可以執行你的大副」稍後在它的那一列設定。`;
+      case "en-XA":
+        return `[Çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé îš šéţ ļáţéŕ, öñ îţš ŕöŵ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Can run your first mate is set later, on its row.‬`;
+    }
+    return `Can run your first mate is set later, on its row.`;
+  }
   function settingsDevicesAddComputer() {
     switch (currentLanguage()) {
       case "ar":
@@ -105086,6 +105622,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Run this once in Terminal on the other computer, as the user who should run its work.`;
   }
+  function settingsDevicesPanelControlOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف حاسوبًا يمكنه التحكم في نائب القبطان، ولا يأخذ أي عمل.`;
+      case "de":
+        return `Er fügt einen Computer hinzu, der deinen ersten Offizier steuern kann und keine Arbeit übernimmt.`;
+      case "es":
+        return `Agrega una computadora que puede controlar a tu primer oficial y no acepta trabajo.`;
+      case "fr":
+        return `Cela ajoute un ordinateur qui peut contrôler votre second, et ne prend aucun travail.`;
+      case "ja":
+        return `一等航海士を操作でき、作業は引き受けないコンピューターを追加します。`;
+      case "ko":
+        return `일등항해사를 조작할 수 있고 작업은 맡지 않는 컴퓨터를 추가해요.`;
+      case "pt-BR":
+        return `Ele adiciona um computador que pode controlar seu imediato e não aceita trabalho.`;
+      case "vi":
+        return `Thao tác này thêm một máy tính có thể điều khiển thuyền phó của bạn và không nhận công việc.`;
+      case "zh-Hans":
+        return `它会添加一台可以控制你的大副、不接工作的电脑。`;
+      case "zh-Hant":
+        return `它會加入一台可以控制你的大副、不接工作的電腦。`;
+      case "en-XA":
+        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It adds a computer that can control your first mate and takes no work.‬`;
+    }
+    return `It adds a computer that can control your first mate and takes no work.`;
+  }
   function settingsDevicesPanelCopyCommand() {
     switch (currentLanguage()) {
       case "ar":
@@ -105491,6 +106056,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Switch back when it says it joined.‬`;
     }
     return `Switch back when it says it joined.`;
+  }
+  function settingsDevicesPanelWorkOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف حاسوبًا يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.`;
+      case "de":
+        return `Er fügt einen Computer hinzu, der nur Arbeit übernimmt und deinen ersten Offizier nicht steuern kann.`;
+      case "es":
+        return `Agrega una computadora que solo acepta trabajo y no puede controlar a tu primer oficial.`;
+      case "fr":
+        return `Cela ajoute un ordinateur qui prend seulement du travail et ne peut pas contrôler votre second.`;
+      case "ja":
+        return `作業を引き受けるだけで、一等航海士は操作できないコンピューターを追加します。`;
+      case "ko":
+        return `작업만 맡고 일등항해사는 조작할 수 없는 컴퓨터를 추가해요.`;
+      case "pt-BR":
+        return `Ele adiciona um computador que só aceita trabalho e não pode controlar seu imediato.`;
+      case "vi":
+        return `Thao tác này thêm một máy tính chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.`;
+      case "zh-Hans":
+        return `它会添加一台只接工作、无法控制你的大副的电脑。`;
+      case "zh-Hant":
+        return `它會加入一台只接工作、無法控制你的大副的電腦。`;
+      case "en-XA":
+        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It adds a computer that takes work only and cannot control your first mate.‬`;
+    }
+    return `It adds a computer that takes work only and cannot control your first mate.`;
   }
   function settingsDevicesPhoneAppCodeLabel() {
     switch (currentLanguage()) {
@@ -110586,6 +111180,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
+  function settingsFirstMatesCannotControl() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكنه التحكم فيه`;
+      case "de":
+        return `Kann ihn nicht steuern`;
+      case "es":
+        return `No puede controlarlo`;
+      case "fr":
+        return `Ne peut pas le contrôler`;
+      case "ja":
+        return `操作はできません`;
+      case "ko":
+        return `조작할 수 없음`;
+      case "pt-BR":
+        return `Não pode controlá-lo`;
+      case "vi":
+        return `Không thể điều khiển thuyền phó đó`;
+      case "zh-Hans":
+        return `无法控制它`;
+      case "zh-Hant":
+        return `無法控制它`;
+      case "en-XA":
+        return `[Çáññöţ çöñţŕöļ îţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot control it‬`;
+    }
+    return `Cannot control it`;
+  }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -110648,31 +111271,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsFirstMatesRunsWork() {
     switch (currentLanguage()) {
       case "ar":
-        return `يشغّل هذا الكمبيوتر عمله`;
+        return `يأخذ هذا الحاسوب العمل له`;
       case "de":
-        return `Dieser Computer führt seine Arbeit aus`;
+        return `Dieser Computer übernimmt Arbeit für ihn`;
       case "es":
-        return `Este ordenador ejecuta su trabajo`;
+        return `Esta computadora acepta trabajo para él`;
       case "fr":
-        return `Cet ordinateur exécute son travail`;
+        return `Cet ordinateur prend du travail pour lui`;
       case "ja":
-        return `このコンピュータでその作業を実行しています`;
+        return `このコンピューターがその作業を引き受けています`;
       case "ko":
-        return `이 컴퓨터가 작업을 실행해요`;
+        return `이 컴퓨터가 작업을 맡아요`;
       case "pt-BR":
-        return `Este computador executa o trabalho dele`;
+        return `Este computador aceita trabalho para ele`;
       case "vi":
-        return `Máy tính này chạy công việc của thuyền phó đó`;
+        return `Máy tính này nhận công việc cho thuyền phó đó`;
       case "zh-Hans":
-        return `这台电脑运行它的工作`;
+        return `这台电脑为它接工作`;
       case "zh-Hant":
-        return `這台電腦執行它的工作`;
+        return `這台電腦為它接工作`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ŕûñš îţš ŵöŕķ ~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ƒöŕ îţ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer runs its work‬`;
+        return `‮This computer takes work for it‬`;
     }
-    return `This computer runs its work`;
+    return `This computer takes work for it`;
   }
   function settingsFirstMatesSay() {
     switch (currentLanguage()) {
@@ -164740,6 +165363,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer can control your first mate on ${name} again.`;
   }
+  function viewDevicesAddAbilitiesUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} قبل اختيار ما يمكن للحاسوب فعله عند إضافته.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, bevor du beim Hinzufügen eines Computers auswählst, was er kann.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} antes de elegir qué puede hacer una computadora al agregarla.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} avant de choisir ce qu’un ordinateur peut faire quand vous l’ajoutez.`;
+      case "ja":
+        return `コンピューターを追加するときにできることを選ぶには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} antes de escolher o que um computador pode fazer ao adicioná-lo.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} trước khi chọn những gì một máy tính làm được khi bạn thêm nó.`;
+      case "zh-Hans":
+        return `请先更新 ${mac} 上的 Infinitary，才能在添加电脑时选择它能做什么。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能在加入電腦時選擇它能做什麼。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé çĥööšîñĝ ŵĥáţ á çöɱþûţéŕ çáñ ðö áš ýöû áðð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ before choosing what a computer can do as you add it.‬`;
+    }
+    return `Update Infinitary on ${mac} before choosing what a computer can do as you add it.`;
+  }
   function viewFromHomeOnly(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -169804,6 +170457,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesAbilityCardWorkOffTitle,
     devicesAbilityCardWorkOn,
     devicesAbilityCardWorkOnTitle,
+    devicesAddControlOnlyResult,
+    devicesAddControlOnlyTitle,
+    devicesAddControlOnlyTitleNamed,
+    devicesAddOnlyOpen,
+    devicesAddWorkOnlyResult,
+    devicesAddWorkOnlyTitle,
+    devicesAddWorkOnlyTitleNamed,
     devicesAddressCardAdd,
     devicesAddressCardAsk,
     devicesAddressCardNoAccount,
@@ -169933,7 +170593,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesJoinSetUpWaiting,
     devicesJoinShows,
     devicesJoinStaysBeside,
+    devicesJoinTakeWork,
     devicesJoinTryAgain,
+    devicesJoinWorkOnly,
+    devicesJoinWorkOnlySay,
     devicesJoinYourAccount,
     devicesKeepsOwnCopy,
     devicesMoveLookOff,
@@ -170036,6 +170699,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesSourceTooOldNext,
     devicesSourceWentBack,
     devicesTakesNoWork,
+    devicesTerminalControlOnly,
+    devicesTerminalJoinedControlOnly,
+    devicesTerminalWorkOnly,
     devicesUpdateApp,
     devicesUpdateAppNamed,
     devicesUpdateLater,
@@ -170126,6 +170792,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedClaudeBypassWithheld,
     feedComputerControlOff,
     feedComputerControlOn,
+    feedComputerJoinedControlOnly,
+    feedComputerJoinedWorkOnly,
     feedComputerLeft,
     feedComputerOtherFirstMate,
     feedComputerOutOfReach,
@@ -170154,6 +170822,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedHandedToFirstmate,
+    feedJoinedOnLocal,
+    feedJoinedOnPrivate,
     feedMerged,
     feedMergesOnItsOwn,
     feedModelCreditsRanOut,
@@ -171553,6 +172223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAddByCommandWhen,
     settingsDevicesAddByLink,
     settingsDevicesAddByLinkWhen,
+    settingsDevicesAddCanRunLater,
     settingsDevicesAddComputer,
     settingsDevicesAddFailed,
     settingsDevicesAddIt,
@@ -171685,6 +172356,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesPanelCommandLabel,
     settingsDevicesPanelCommandNetwork,
     settingsDevicesPanelCommandRun,
+    settingsDevicesPanelControlOnly,
     settingsDevicesPanelCopyCommand,
     settingsDevicesPanelCopyLink,
     settingsDevicesPanelLinkLabel,
@@ -171699,6 +172371,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesPanelUserCommandLogIn,
     settingsDevicesPanelUserCommandLogInWindows,
     settingsDevicesPanelUserCommandSwitchBack,
+    settingsDevicesPanelWorkOnly,
     settingsDevicesPhoneAppCodeLabel,
     settingsDevicesPhoneCodeLabel,
     settingsDevicesPreferredAddress,
@@ -171855,6 +172528,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsFirstMatesCannotControl,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -173597,6 +174271,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewBrowserAddressUpdateThere,
     viewBrowserHttpUpdateThere,
     viewControlOnAgain,
+    viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
     viewGoogleUpdateThere,
@@ -174946,6 +175621,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesAbilityCardWorkOffTitle": ["device"],
     "devicesAbilityCardWorkOn": [],
     "devicesAbilityCardWorkOnTitle": ["device"],
+    "devicesAddControlOnlyResult": ["computer"],
+    "devicesAddControlOnlyTitle": [],
+    "devicesAddControlOnlyTitleNamed": ["device"],
+    "devicesAddOnlyOpen": [],
+    "devicesAddWorkOnlyResult": ["computer"],
+    "devicesAddWorkOnlyTitle": [],
+    "devicesAddWorkOnlyTitleNamed": ["device"],
     "devicesAddressCardAdd": [],
     "devicesAddressCardAsk": [],
     "devicesAddressCardNoAccount": ["computer"],
@@ -175075,7 +175757,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesJoinSetUpWaiting": [],
     "devicesJoinShows": ["computer", "here"],
     "devicesJoinStaysBeside": [],
+    "devicesJoinTakeWork": [],
     "devicesJoinTryAgain": [],
+    "devicesJoinWorkOnly": ["address", "computer", "here"],
+    "devicesJoinWorkOnlySay": [],
     "devicesJoinYourAccount": [],
     "devicesKeepsOwnCopy": [],
     "devicesMoveLookOff": [],
@@ -175178,6 +175863,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesSourceTooOldNext": [],
     "devicesSourceWentBack": ["device"],
     "devicesTakesNoWork": ["device"],
+    "devicesTerminalControlOnly": ["here"],
+    "devicesTerminalJoinedControlOnly": ["here", "home"],
+    "devicesTerminalWorkOnly": [],
     "devicesUpdateApp": [],
     "devicesUpdateAppNamed": ["device"],
     "devicesUpdateLater": [],
@@ -175268,6 +175956,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedClaudeBypassWithheld": [],
     "feedComputerControlOff": ["name", "where"],
     "feedComputerControlOn": ["name", "where"],
+    "feedComputerJoinedControlOnly": ["name", "way"],
+    "feedComputerJoinedWorkOnly": ["name", "way"],
     "feedComputerLeft": ["name"],
     "feedComputerOtherFirstMate": ["here", "name", "projects"],
     "feedComputerOutOfReach": ["here", "name", "projects"],
@@ -175296,6 +175986,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedHandedToFirstmate": [],
+    "feedJoinedOnLocal": [],
+    "feedJoinedOnPrivate": [],
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
     "feedModelCreditsRanOut": [],
@@ -176695,6 +177387,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAddByCommandWhen": [],
     "settingsDevicesAddByLink": [],
     "settingsDevicesAddByLinkWhen": [],
+    "settingsDevicesAddCanRunLater": [],
     "settingsDevicesAddComputer": [],
     "settingsDevicesAddFailed": [],
     "settingsDevicesAddIt": [],
@@ -176827,6 +177520,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesPanelCommandLabel": [],
     "settingsDevicesPanelCommandNetwork": [],
     "settingsDevicesPanelCommandRun": [],
+    "settingsDevicesPanelControlOnly": [],
     "settingsDevicesPanelCopyCommand": [],
     "settingsDevicesPanelCopyLink": [],
     "settingsDevicesPanelLinkLabel": [],
@@ -176841,6 +177535,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesPanelUserCommandLogIn": [],
     "settingsDevicesPanelUserCommandLogInWindows": [],
     "settingsDevicesPanelUserCommandSwitchBack": [],
+    "settingsDevicesPanelWorkOnly": [],
     "settingsDevicesPhoneAppCodeLabel": [],
     "settingsDevicesPhoneCodeLabel": [],
     "settingsDevicesPreferredAddress": [],
@@ -176997,6 +177692,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsFirstMatesCannotControl": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -178739,6 +179435,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewBrowserAddressUpdateThere": ["mac"],
     "viewBrowserHttpUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
     "viewGoogleUpdateThere": ["mac"],
@@ -181244,6 +181941,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     control: abilitySwitchSchema,
     work: abilitySwitchSchema
   });
+  const abilityGrantSchema = strictObject({ control: boolean(), work: boolean() }).refine((grant) => grant.control || grant.work);
   const abilityRefusalSchema = _enum(["last", "fixed", "unknown", "unreadable"]);
   union([
     strictObject({ ok: literal(true) }),
@@ -181359,6 +182057,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // + A computer's address form, for a computer the captain names there
     // (docs/devices.md, "Asking the first mate").
     addressForm: literal(true).optional(),
+    // + A computer's form with only this switch on, for a computer the captain
+    // asked to only take work or only control (docs/devices.md, "Choosing what it
+    // can do"). Its own field, so a view without the change opens Devices and makes nothing.
+    addFormCan: deviceAbilitySchema.optional(),
     update: string().min(1).max(64).optional(),
     // A computer's switch the first mate offered to turn (docs/devices.md, "What
     // a computer can do"): Devices opens that row, and turning off asks there
@@ -188106,7 +188808,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The other addresses to try, after `at`, when the first does not answer.
      * One optional part, so a link without it reads as before.
      */
-    also: array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX).optional()
+    also: array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX).optional(),
+    /**
+     * The one switch the link grants alone, when its add form turned the
+     * other off (docs/devices.md, "Choosing what it can do"); absent, both.
+     * Only words read it: the home keeps what the form allowed with the link
+     * and grants no more, whatever a device says.
+     */
+    can: deviceAbilitySchema.optional()
   });
   const deviceUserNameSchema = string().min(1).max(64).regex(/^[A-Za-z0-9_](?:[A-Za-z0-9_.@ -]*[A-Za-z0-9_.@-])?$/);
   const deviceRemovalStageSchema = _enum(["when-back", "bringing-work", "cleaning-up"]);
@@ -188415,7 +189124,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Wrap the link in the command for one: `another-mac` for kind `mac`,
      * `another-user` for kind `work`, which only a command adds.
      */
-    command: deviceCommandForSchema.optional()
+    command: deviceCommandForSchema.optional(),
+    /**
+     * What the add form allowed the computer this link adds, only for kind
+     * `mac` and never for a phone (docs/devices.md, "Choosing what it can
+     * do"); absent, both. The home keeps it with the link.
+     */
+    abilities: abilityGrantSchema.optional()
   });
   strictObject({
     /** The link's own handle, which Stop it names; not a secret, and not the link. */
@@ -188734,6 +189449,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     return "It has no git, Claude Code or sign-ins yet.";
   }
   function deviceJoinedLine(joined) {
+    if (joined.can && !joined.again) {
+      const fact = deviceJoinedOnlySaid({ ...joined, can: joined.can });
+      return wordSaid(fact) ?? englishOf(fact);
+    }
     const way = joined.reachedOn === "private" ? ` It reached ${HERE.this} on your private network.` : joined.reachedOn === "local" ? ` It reached ${HERE.this} on this network.` : "";
     if (joined.again && joined.kind === "view")
       return `${deviceLabel(joined)} found ${HERE.this} again. It can control your first mate.${way}`;
@@ -188746,6 +189465,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (joined.onThisMac && joined.user)
       return `Running as ${userDisplayName(joined.user)} is set up. It runs work only, and has no sign-ins yet.`;
     return joined.found ? `${joined.name} joined your devices. ${foundWords(joined.found)}${way}` : `${joined.name} joined your devices.${way}`;
+  }
+  function deviceJoinedOnlySaid(joined) {
+    const way = joined.reachedOn === "private" ? saidPart("feedJoinedOnPrivate") : joined.reachedOn === "local" ? saidPart("feedJoinedOnLocal") : "";
+    return said(
+      joined.can === "work" ? "feedComputerJoinedWorkOnly" : "feedComputerJoinedControlOnly",
+      {
+        name: joined.name,
+        way
+      }
+    );
   }
   function deviceLabel(device) {
     if (device.ownName !== void 0) return device.name;
@@ -189017,7 +189746,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Firstmate types it only to let its own key in, after the check line, and
      * keeps none of it.
      */
-    password: string().min(1).max(1024).optional()
+    password: string().min(1).max(1024).optional(),
+    /**
+     * What the add form allowed the computer (docs/devices.md, "Choosing what
+     * it can do"); absent, both. The home keeps it with the link it makes there.
+     */
+    abilities: abilityGrantSchema.optional()
   });
   const remoteLoginPasswordQuestionSchema = strictObject({
     asks: literal("password"),
@@ -192342,7 +193076,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       found: foundToolsSchema.optional(),
       again: boolean().optional(),
       /** Where it reached this computer, when the socket says. */
-      reachedOn: _enum(["local", "private"]).optional()
+      reachedOn: _enum(["local", "private"]).optional(),
+      /**
+       * The one switch a computer with both parts joined with alone, when its
+       * link's add form turned the other off (docs/devices.md, "Choosing what
+       * it can do").
+       */
+      can: deviceAbilitySchema.optional()
     }),
     /**
      * A step of adding a Mac by its address, updating Firstmate there, or
@@ -196020,6 +196760,8 @@ ${FRAME_KEYBOARD_SCRIPT}
           said("feedProjectRemoved", { who: byWho(event.actor), name: event.name })
         );
       case "device_joined":
+        if (event.can && !event.again)
+          return line("info", deviceJoinedOnlySaid({ ...event, can: event.can }));
         return { kind: "info", text: deviceJoinedLine(event) };
       case "device_update":
         return { kind: event.tone, text: event.text, ...event.said ? { said: event.said } : {} };
