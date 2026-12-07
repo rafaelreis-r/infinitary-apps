@@ -17,6 +17,7 @@ import { computerCleanupStaysOn } from "./computerCleanupMigration";
 import { addOriginalCaptainText } from "./correctionMigrations";
 import type { AppDatabase } from "./db";
 import {
+  addCrashCounts,
   addCrewResponses,
   addProviderRefusals,
   migrateIdleRecovery,
@@ -1678,6 +1679,8 @@ export const MIGRATIONS: readonly Migration[] = [
   guardReaderOffers,
   // Decision cards (docs/fleet.md): null reads Ask me; RepoRegistry writes it; dropping it reverses.
   (db) => addColumn(db, "repos", "decision_cards", "TEXT"),
+  // A task lane held after the app stopped under its turn twice; its own comment says what and how to undo it.
+  addCrashCounts,
 ];
 
 export function addPluginKind(db: AppDatabase): void {

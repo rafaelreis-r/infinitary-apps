@@ -206,6 +206,12 @@ export type SessionHostOptions = {
    * (src/shared/contract-changes/README.md).
    */
   homeChanges?: () => readonly string[] | null;
+  /**
+   * The last run of the work here ended without its stop: a crash, a kill or
+   * a power loss (src/core/runNote.ts). A turn it left running ends
+   * `unexpected`, which the home counts toward holding its lane.
+   */
+  lastRunEndedUnexpectedly?: true;
   /** The home's personal set as it last sent it (docs/personal-resources.md); absent, this user's own is read. */
   personal?: PersonalCopy;
   /**
@@ -431,7 +437,7 @@ export class SessionHost {
         this.writeOut(held);
       }
       if (held.state.running) {
-        this.interruptNumberedTurn(held);
+        this.interruptNumberedTurn(held, options.lastRunEndedUnexpectedly);
         this.writeOut(held);
       }
       this.interruptContinuation(held);
@@ -1297,7 +1303,7 @@ export class SessionHost {
     this.updates.homeAsked();
   }
 
-  private interruptNumberedTurn(held: Held): void {
+  private interruptNumberedTurn(held: Held, unexpected?: true): void {
     const running = held.state.running;
     if (!running) return;
     held.state = { ...held.state, running: undefined };
@@ -1305,6 +1311,7 @@ export class SessionHost {
       type: "turn_ended",
       turn: running.turn,
       outcome: "interrupted",
+      ...(unexpected ? { unexpected } : {}),
       orderId: running.orderId,
       ...(running.failure ? { failure: running.failure } : {}),
       undelivered: [],
