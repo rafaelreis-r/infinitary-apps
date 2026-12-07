@@ -364,6 +364,7 @@ describe("ipc contract", () => {
       // no window to take them (docs/card-overlay.md, "The message box").
       "inf:composer:lent",
       "inf:composer:take-kept",
+      "inf:devices:control-from-here",
       // The approved plan for several first mates on a desktop: the list this computer
       // keeps and the switch between them (docs/view.md, "Several first mates").
       "inf:devices:first-mates",
@@ -608,6 +609,7 @@ describe("ipc contract", () => {
       "inf:devices:forge-sign-in-cli",
       "inf:devices:forge-sign-in-key",
       "inf:devices:forge-sign-out",
+      "inf:devices:home-abilities",
       "inf:devices:invite",
       "inf:devices:keep",
       "inf:devices:list",
