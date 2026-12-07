@@ -49145,6 +49145,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reaching the ${computer} at ${address}…`;
   }
+  function devicesJoinRefusedWorkOnly(input2) {
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الرابط يأخذ العمل فقط، و${here} يتحكم في نائب القبطان فقط. أنشئ رابطًا هناك مع تشغيل «يمكنه التحكم في نائب القبطان».`;
+      case "de":
+        return `Dieser Link übernimmt nur Arbeit, und ${here} steuert deinen ersten Offizier nur. Erstelle dort einen Link mit eingeschaltetem „Kann deinen ersten Offizier steuern“.`;
+      case "es":
+        return `Ese enlace solo acepta trabajo, y ${here} solo controla a tu primer oficial. Crea allí un enlace con «Puede controlar a tu primer oficial» activado.`;
+      case "fr":
+        return `Ce lien ne fait que prendre du travail, et ${here} ne fait que contrôler votre second. Créez-y un lien avec « Peut contrôler votre second » activé.`;
+      case "ja":
+        return `このリンクは作業を引き受けるだけで、${here} は一等航海士を操作するだけです。向こうで「一等航海士を操作できる」をオンにしてリンクを作成してください。`;
+      case "ko":
+        return `이 링크는 작업만 맡고, ${here}은(는) 일등항해사를 조작하기만 해요. 그쪽에서 '일등항해사를 조작할 수 있음'을 켜고 링크를 만드세요.`;
+      case "pt-BR":
+        return `Esse link só aceita trabalho, e ${here} só controla seu imediato. Crie lá um link com “Pode controlar seu imediato” ativado.`;
+      case "vi":
+        return `Liên kết này chỉ nhận công việc, còn ${here} chỉ điều khiển thuyền phó của bạn. Hãy tạo ở đó một liên kết với “Có thể điều khiển thuyền phó của bạn” được bật.`;
+      case "zh-Hans":
+        return `此链接只接工作，而 ${here} 只控制你的大副。请在那边创建一个打开“可以控制你的大副”的链接。`;
+      case "zh-Hant":
+        return `這個連結只接工作，而 ${here} 只控制你的大副。請在那邊建立一個開啟「可以控制你的大副」的連結。`;
+      case "en-XA":
+        return `[Ţĥáţ ļîñķ öñļý ţáķéš ŵöŕķ, áñð ${here} öñļý çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé. Ṁáķé á ļîñķ ţĥéŕé ŵîţĥ Çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That link only takes work, and ‬${here}‮ only controls your first mate. Make a link there with Can control your first mate on.‬`;
+    }
+    return `That link only takes work, and ${here} only controls your first mate. Make a link there with Can control your first mate on.`;
+  }
   function devicesJoinSetUpChip() {
     switch (currentLanguage()) {
       case "ar":
@@ -55784,66 +55814,189 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `${name} can control your first mate now.${where}`;
   }
   function feedComputerJoinedControlOnly(input2) {
+    const computer = input2.computer;
     const name = input2.name;
-    const way = input2.way;
     switch (currentLanguage()) {
       case "ar":
-        return `انضم ${name}. يمكنه التحكم في نائب القبطان ولا يأخذ أي عمل. وتبقى مهام نائب القبطان ومحادثته على هذا الحاسوب.${way}`;
+        return `انضم ${name}. يمكنه التحكم في نائب القبطان ولا يأخذ أي عمل. وتبقى مهام نائب القبطان ومحادثته على ${computer}.`;
       case "de":
-        return `${name} ist beigetreten. Er kann deinen ersten Offizier steuern und übernimmt keine Arbeit. Die Aufgaben und die Unterhaltung deines ersten Offiziers bleiben auf diesem Computer.${way}`;
+        return `${name} ist beigetreten. Er kann deinen ersten Offizier steuern und übernimmt keine Arbeit. Die Aufgaben und die Unterhaltung deines ersten Offiziers bleiben auf ${computer}.`;
       case "es":
-        return `${name} se unió. Puede controlar a tu primer oficial y no acepta trabajo. Las tareas y la conversación de tu primer oficial se quedan en esta computadora.${way}`;
+        return `${name} se unió. Puede controlar a tu primer oficial y no acepta trabajo. Las tareas y la conversación de tu primer oficial se quedan en ${computer}.`;
       case "fr":
-        return `${name} a rejoint. Il peut contrôler votre second et ne prend aucun travail. Les tâches et la conversation de votre second restent sur cet ordinateur.${way}`;
+        return `${name} a rejoint. Il peut contrôler votre second et ne prend aucun travail. Les tâches et la conversation de votre second restent sur ${computer}.`;
       case "ja":
-        return `${name} が参加しました。一等航海士を操作でき、作業は引き受けません。一等航海士のタスクと会話はこのコンピューターに残ります。${way}`;
+        return `${name} が参加しました。一等航海士を操作でき、作業は引き受けません。一等航海士のタスクと会話は${computer}に残ります。`;
       case "ko":
-        return `${name} 컴퓨터가 참여했어요. 일등항해사를 조작할 수 있고 작업은 맡지 않아요. 일등항해사의 작업과 대화는 이 컴퓨터에 그대로 있어요.${way}`;
+        return `${name} 컴퓨터가 참여했어요. 일등항해사를 조작할 수 있고 작업은 맡지 않아요. 일등항해사의 작업과 대화는 ${computer}에 그대로 있어요.`;
       case "pt-BR":
-        return `${name} entrou. Ele pode controlar seu imediato e não aceita trabalho. As tarefas e a conversa do seu imediato ficam neste computador.${way}`;
+        return `${name} entrou. Ele pode controlar seu imediato e não aceita trabalho. As tarefas e a conversa do seu imediato ficam em ${computer}.`;
       case "vi":
-        return `${name} đã tham gia. Máy này có thể điều khiển thuyền phó của bạn và không nhận công việc. Các tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên máy tính này.${way}`;
+        return `${name} đã tham gia. Máy này có thể điều khiển thuyền phó của bạn và không nhận công việc. Các tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên ${computer}.`;
       case "zh-Hans":
-        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任务和对话留在这台电脑上。${way}`;
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任务和对话留在${computer}上。`;
       case "zh-Hant":
-        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在這台電腦上。${way}`;
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ţĥîš çöɱþûţéŕ.${way} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on this computer.‬${way}`;
+        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮.‬`;
     }
-    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on this computer.${way}`;
+    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}.`;
+  }
+  function feedComputerJoinedControlOnlyLocal(input2) {
+    const computer = input2.computer;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يمكنه التحكم في نائب القبطان ولا يأخذ أي عمل. وتبقى مهام نائب القبطان ومحادثته على ${computer}. وصل إلى ${computer} على هذه الشبكة.`;
+      case "de":
+        return `${name} ist beigetreten. Er kann deinen ersten Offizier steuern und übernimmt keine Arbeit. Die Aufgaben und die Unterhaltung deines ersten Offiziers bleiben auf ${computer}. Er hat sich in diesem Netzwerk mit ${computer} verbunden.`;
+      case "es":
+        return `${name} se unió. Puede controlar a tu primer oficial y no acepta trabajo. Las tareas y la conversación de tu primer oficial se quedan en ${computer}. Llegó a ${computer} por esta red.`;
+      case "fr":
+        return `${name} a rejoint. Il peut contrôler votre second et ne prend aucun travail. Les tâches et la conversation de votre second restent sur ${computer}. Il a joint ${computer} sur ce réseau.`;
+      case "ja":
+        return `${name} が参加しました。一等航海士を操作でき、作業は引き受けません。一等航海士のタスクと会話は${computer}に残ります。このネットワーク経由で${computer}に接続しました。`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 일등항해사를 조작할 수 있고 작업은 맡지 않아요. 일등항해사의 작업과 대화는 ${computer}에 그대로 있어요. 이 네트워크로 ${computer}에 연결했어요.`;
+      case "pt-BR":
+        return `${name} entrou. Ele pode controlar seu imediato e não aceita trabalho. As tarefas e a conversa do seu imediato ficam em ${computer}. Ele chegou a ${computer} por esta rede.`;
+      case "vi":
+        return `${name} đã tham gia. Máy này có thể điều khiển thuyền phó của bạn và không nhận công việc. Các tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên ${computer}. Máy đã liên lạc với ${computer} qua mạng này.`;
+      case "zh-Hans":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任务和对话留在${computer}上。它通过此网络连接到${computer}。`;
+      case "zh-Hant":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。它透過這個網路連上${computer}。`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on this network.‬`;
+    }
+    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}. It reached ${computer} on this network.`;
+  }
+  function feedComputerJoinedControlOnlyPrivate(input2) {
+    const computer = input2.computer;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يمكنه التحكم في نائب القبطان ولا يأخذ أي عمل. وتبقى مهام نائب القبطان ومحادثته على ${computer}. وصل إلى ${computer} على شبكتك الخاصة.`;
+      case "de":
+        return `${name} ist beigetreten. Er kann deinen ersten Offizier steuern und übernimmt keine Arbeit. Die Aufgaben und die Unterhaltung deines ersten Offiziers bleiben auf ${computer}. Er hat sich in deinem privaten Netzwerk mit ${computer} verbunden.`;
+      case "es":
+        return `${name} se unió. Puede controlar a tu primer oficial y no acepta trabajo. Las tareas y la conversación de tu primer oficial se quedan en ${computer}. Llegó a ${computer} por tu red privada.`;
+      case "fr":
+        return `${name} a rejoint. Il peut contrôler votre second et ne prend aucun travail. Les tâches et la conversation de votre second restent sur ${computer}. Il a joint ${computer} sur votre réseau privé.`;
+      case "ja":
+        return `${name} が参加しました。一等航海士を操作でき、作業は引き受けません。一等航海士のタスクと会話は${computer}に残ります。プライベートネットワーク経由で${computer}に接続しました。`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 일등항해사를 조작할 수 있고 작업은 맡지 않아요. 일등항해사의 작업과 대화는 ${computer}에 그대로 있어요. 개인 네트워크로 ${computer}에 연결했어요.`;
+      case "pt-BR":
+        return `${name} entrou. Ele pode controlar seu imediato e não aceita trabalho. As tarefas e a conversa do seu imediato ficam em ${computer}. Ele chegou a ${computer} pela sua rede privada.`;
+      case "vi":
+        return `${name} đã tham gia. Máy này có thể điều khiển thuyền phó của bạn và không nhận công việc. Các tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên ${computer}. Máy đã liên lạc với ${computer} qua mạng riêng của bạn.`;
+      case "zh-Hans":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任务和对话留在${computer}上。它通过你的私有网络连接到${computer}。`;
+      case "zh-Hant":
+        return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。它透過你的私人網路連上${computer}。`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on your private network.‬`;
+    }
+    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}. It reached ${computer} on your private network.`;
   }
   function feedComputerJoinedWorkOnly(input2) {
     const name = input2.name;
-    const way = input2.way;
     switch (currentLanguage()) {
       case "ar":
-        return `انضم ${name}. يأخذ العمل فقط ولا يمكنه التحكم في نائب القبطان.${way}`;
+        return `انضم ${name}. يأخذ العمل فقط ولا يمكنه التحكم في نائب القبطان.`;
       case "de":
-        return `${name} ist beigetreten. Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.${way}`;
+        return `${name} ist beigetreten. Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.`;
       case "es":
-        return `${name} se unió. Solo acepta trabajo y no puede controlar a tu primer oficial.${way}`;
+        return `${name} se unió. Solo acepta trabajo y no puede controlar a tu primer oficial.`;
       case "fr":
-        return `${name} a rejoint. Il prend seulement du travail et ne peut pas contrôler votre second.${way}`;
+        return `${name} a rejoint. Il prend seulement du travail et ne peut pas contrôler votre second.`;
       case "ja":
-        return `${name} が参加しました。作業を引き受けるだけで、一等航海士は操作できません。${way}`;
+        return `${name} が参加しました。作業を引き受けるだけで、一等航海士は操作できません。`;
       case "ko":
-        return `${name} 컴퓨터가 참여했어요. 작업만 맡고 일등항해사는 조작할 수 없어요.${way}`;
+        return `${name} 컴퓨터가 참여했어요. 작업만 맡고 일등항해사는 조작할 수 없어요.`;
       case "pt-BR":
-        return `${name} entrou. Ele só aceita trabalho e não pode controlar seu imediato.${way}`;
+        return `${name} entrou. Ele só aceita trabalho e não pode controlar seu imediato.`;
       case "vi":
-        return `${name} đã tham gia. Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.${way}`;
+        return `${name} đã tham gia. Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.`;
       case "zh-Hans":
-        return `${name} 已加入。它只接工作，无法控制你的大副。${way}`;
+        return `${name} 已加入。它只接工作，无法控制你的大副。`;
       case "zh-Hant":
-        return `${name} 已加入。它只接工作，無法控制你的大副。${way}`;
+        return `${name} 已加入。它只接工作，無法控制你的大副。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé.${way} ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It takes work only and cannot control your first mate.‬${way}`;
+        return `${name}‮ joined. It takes work only and cannot control your first mate.‬`;
     }
-    return `${name} joined. It takes work only and cannot control your first mate.${way}`;
+    return `${name} joined. It takes work only and cannot control your first mate.`;
+  }
+  function feedComputerJoinedWorkOnlyLocal(input2) {
+    const computer = input2.computer;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يأخذ العمل فقط ولا يمكنه التحكم في نائب القبطان. وصل إلى ${computer} على هذه الشبكة.`;
+      case "de":
+        return `${name} ist beigetreten. Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern. Er hat sich in diesem Netzwerk mit ${computer} verbunden.`;
+      case "es":
+        return `${name} se unió. Solo acepta trabajo y no puede controlar a tu primer oficial. Llegó a ${computer} por esta red.`;
+      case "fr":
+        return `${name} a rejoint. Il prend seulement du travail et ne peut pas contrôler votre second. Il a joint ${computer} sur ce réseau.`;
+      case "ja":
+        return `${name} が参加しました。作業を引き受けるだけで、一等航海士は操作できません。このネットワーク経由で${computer}に接続しました。`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 작업만 맡고 일등항해사는 조작할 수 없어요. 이 네트워크로 ${computer}에 연결했어요.`;
+      case "pt-BR":
+        return `${name} entrou. Ele só aceita trabalho e não pode controlar seu imediato. Ele chegou a ${computer} por esta rede.`;
+      case "vi":
+        return `${name} đã tham gia. Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn. Máy đã liên lạc với ${computer} qua mạng này.`;
+      case "zh-Hans":
+        return `${name} 已加入。它只接工作，无法控制你的大副。它通过此网络连接到${computer}。`;
+      case "zh-Hant":
+        return `${name} 已加入。它只接工作，無法控制你的大副。它透過這個網路連上${computer}。`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It takes work only and cannot control your first mate. It reached ‬${computer}‮ on this network.‬`;
+    }
+    return `${name} joined. It takes work only and cannot control your first mate. It reached ${computer} on this network.`;
+  }
+  function feedComputerJoinedWorkOnlyPrivate(input2) {
+    const computer = input2.computer;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم ${name}. يأخذ العمل فقط ولا يمكنه التحكم في نائب القبطان. وصل إلى ${computer} على شبكتك الخاصة.`;
+      case "de":
+        return `${name} ist beigetreten. Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern. Er hat sich in deinem privaten Netzwerk mit ${computer} verbunden.`;
+      case "es":
+        return `${name} se unió. Solo acepta trabajo y no puede controlar a tu primer oficial. Llegó a ${computer} por tu red privada.`;
+      case "fr":
+        return `${name} a rejoint. Il prend seulement du travail et ne peut pas contrôler votre second. Il a joint ${computer} sur votre réseau privé.`;
+      case "ja":
+        return `${name} が参加しました。作業を引き受けるだけで、一等航海士は操作できません。プライベートネットワーク経由で${computer}に接続しました。`;
+      case "ko":
+        return `${name} 컴퓨터가 참여했어요. 작업만 맡고 일등항해사는 조작할 수 없어요. 개인 네트워크로 ${computer}에 연결했어요.`;
+      case "pt-BR":
+        return `${name} entrou. Ele só aceita trabalho e não pode controlar seu imediato. Ele chegou a ${computer} pela sua rede privada.`;
+      case "vi":
+        return `${name} đã tham gia. Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn. Máy đã liên lạc với ${computer} qua mạng riêng của bạn.`;
+      case "zh-Hans":
+        return `${name} 已加入。它只接工作，无法控制你的大副。它通过你的私有网络连接到${computer}。`;
+      case "zh-Hant":
+        return `${name} 已加入。它只接工作，無法控制你的大副。它透過你的私人網路連上${computer}。`;
+      case "en-XA":
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ joined. It takes work only and cannot control your first mate. It reached ‬${computer}‮ on your private network.‬`;
+    }
+    return `${name} joined. It takes work only and cannot control your first mate. It reached ${computer} on your private network.`;
   }
   function feedComputerLeft(input2) {
     const name = input2.name;
@@ -56686,64 +56839,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Handed to your first mate, which does it with its own tools‬`;
     }
     return `Handed to your first mate, which does it with its own tools`;
-  }
-  function feedJoinedOnLocal() {
-    switch (currentLanguage()) {
-      case "ar":
-        return ` وصل إلى هذا الحاسوب على هذه الشبكة.`;
-      case "de":
-        return ` Er hat diesen Computer in diesem Netzwerk erreicht.`;
-      case "es":
-        return ` Llegó a esta computadora por esta red.`;
-      case "fr":
-        return ` Il a joint cet ordinateur sur ce réseau.`;
-      case "ja":
-        return `このネットワーク経由でこのコンピューターに接続しました。`;
-      case "ko":
-        return ` 이 네트워크로 이 컴퓨터에 연결했어요.`;
-      case "pt-BR":
-        return ` Ele chegou a este computador por esta rede.`;
-      case "vi":
-        return ` Máy đã liên lạc với máy tính này qua mạng này.`;
-      case "zh-Hans":
-        return `它通过此网络连接到这台电脑。`;
-      case "zh-Hant":
-        return `它透過這個網路連上這台電腦。`;
-      case "en-XA":
-        return `[ Îţ ŕéáçĥéð ţĥîš çöɱþûţéŕ öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮ It reached this computer on this network.‬`;
-    }
-    return ` It reached this computer on this network.`;
-  }
-  function feedJoinedOnPrivate() {
-    switch (currentLanguage()) {
-      case "ar":
-        return ` وصل إلى هذا الحاسوب على شبكتك الخاصة.`;
-      case "de":
-        return ` Er hat diesen Computer in deinem privaten Netzwerk erreicht.`;
-      case "es":
-        return ` Llegó a esta computadora por tu red privada.`;
-      case "fr":
-        return ` Il a joint cet ordinateur sur votre réseau privé.`;
-      case "ja":
-        return `プライベートネットワーク経由でこのコンピューターに接続しました。`;
-      case "ko":
-        return ` 개인 네트워크로 이 컴퓨터에 연결했어요.`;
-      case "pt-BR":
-        return ` Ele chegou a este computador pela sua rede privada.`;
-      case "vi":
-        return ` Máy đã liên lạc với máy tính này qua mạng riêng của bạn.`;
-      case "zh-Hans":
-        return `它通过你的私有网络连接到这台电脑。`;
-      case "zh-Hant":
-        return `它透過你的私人網路連上這台電腦。`;
-      case "en-XA":
-        return `[ Îţ ŕéáçĥéð ţĥîš çöɱþûţéŕ öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮ It reached this computer on your private network.‬`;
-    }
-    return ` It reached this computer on your private network.`;
   }
   function feedMerged() {
     switch (currentLanguage()) {
@@ -170339,6 +170434,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesJoinPasteSub,
     devicesJoinPickHint,
     devicesJoinReaching,
+    devicesJoinRefusedWorkOnly,
     devicesJoinSetUpChip,
     devicesJoinSetUpCompare,
     devicesJoinSetUpCopy,
@@ -170558,7 +170654,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerControlOff,
     feedComputerControlOn,
     feedComputerJoinedControlOnly,
+    feedComputerJoinedControlOnlyLocal,
+    feedComputerJoinedControlOnlyPrivate,
     feedComputerJoinedWorkOnly,
+    feedComputerJoinedWorkOnlyLocal,
+    feedComputerJoinedWorkOnlyPrivate,
     feedComputerLeft,
     feedComputerOtherFirstMate,
     feedComputerOutOfReach,
@@ -170587,8 +170687,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedHandedToFirstmate,
-    feedJoinedOnLocal,
-    feedJoinedOnPrivate,
     feedMerged,
     feedMergesOnItsOwn,
     feedModelCreditsRanOut,
@@ -175503,6 +175601,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesJoinPasteSub": [],
     "devicesJoinPickHint": ["computer"],
     "devicesJoinReaching": ["address", "computer"],
+    "devicesJoinRefusedWorkOnly": ["here"],
     "devicesJoinSetUpChip": [],
     "devicesJoinSetUpCompare": ["address"],
     "devicesJoinSetUpCopy": [],
@@ -175721,8 +175820,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedClaudeBypassWithheld": [],
     "feedComputerControlOff": ["name", "where"],
     "feedComputerControlOn": ["name", "where"],
-    "feedComputerJoinedControlOnly": ["name", "way"],
-    "feedComputerJoinedWorkOnly": ["name", "way"],
+    "feedComputerJoinedControlOnly": ["computer", "name"],
+    "feedComputerJoinedControlOnlyLocal": ["computer", "name"],
+    "feedComputerJoinedControlOnlyPrivate": ["computer", "name"],
+    "feedComputerJoinedWorkOnly": ["name"],
+    "feedComputerJoinedWorkOnlyLocal": ["computer", "name"],
+    "feedComputerJoinedWorkOnlyPrivate": ["computer", "name"],
     "feedComputerLeft": ["name"],
     "feedComputerOtherFirstMate": ["here", "name", "projects"],
     "feedComputerOutOfReach": ["here", "name", "projects"],
@@ -175751,8 +175854,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedHandedToFirstmate": [],
-    "feedJoinedOnLocal": [],
-    "feedJoinedOnPrivate": [],
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
     "feedModelCreditsRanOut": [],
@@ -192649,10 +192750,10 @@ ${startersHtml()}`;
   const HERE = {
     this: "this computer"
   };
-  ({
+  const PLACE_SAID = {
     this: saidPart("placeThisComputer"),
     here: saidPart("placeHere")
-  });
+  };
   const providerViewSchema = object({
     id: string(),
     name: string(),
@@ -193738,14 +193839,11 @@ ${startersHtml()}`;
     return joined.found ? `${joined.name} joined your devices. ${foundWords(joined.found)}${way}` : `${joined.name} joined your devices.${way}`;
   }
   function deviceJoinedOnlySaid(joined) {
-    const way = joined.reachedOn === "private" ? saidPart("feedJoinedOnPrivate") : joined.reachedOn === "local" ? saidPart("feedJoinedOnLocal") : "";
-    return said(
-      joined.can === "work" ? "feedComputerJoinedWorkOnly" : "feedComputerJoinedControlOnly",
-      {
-        name: joined.name,
-        way
-      }
-    );
+    const { name } = joined;
+    const computer = PLACE_SAID.this;
+    if (joined.can === "work")
+      return joined.reachedOn === "private" ? said("feedComputerJoinedWorkOnlyPrivate", { name, computer }) : joined.reachedOn === "local" ? said("feedComputerJoinedWorkOnlyLocal", { name, computer }) : said("feedComputerJoinedWorkOnly", { name });
+    return joined.reachedOn === "private" ? said("feedComputerJoinedControlOnlyPrivate", { name, computer }) : joined.reachedOn === "local" ? said("feedComputerJoinedControlOnlyLocal", { name, computer }) : said("feedComputerJoinedControlOnly", { name, computer });
   }
   function deviceLabel(device) {
     if (device.ownName !== void 0) return device.name;
